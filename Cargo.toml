@@ -1,0 +1,42 @@
+[package]
+name = "vg236-driver"
+version = "1.0.2"
+license = "GPL-3.0-or-later"
+description = "Driver de monitor para el ASUS VG236H"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "vg236"
+path = "src/main.rs"
+
+[dependencies]
+windows-registry = "0.6"
+
+[dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_Security_Cryptography_Catalog",
+    "Win32_Security_Cryptography_Sip",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_ColorSystem",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
