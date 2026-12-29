@@ -1,5 +1,7 @@
 # VG236 Driver
 
+**Español** · [English](README.en.md)
+
 Driver de monitor para Windows, hecho en Rust, para el **ASUS VG236H** conectado por HDMI (`MONITOR\ACI23F7`). Sustituye al genérico de Windows y consigue que las tarjetas NVIDIA le manden el color completo.
 
 Proyecto personal, sin relación con ASUS.
